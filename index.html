@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MoneyMate Zakat - High Fidelity Interactive Prototype</title>
+  <!-- Google Fonts: Plus Jakarta Sans for premium modern dashboard look -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Vue 3 CDN (Simulates Nuxt.js reactivity on a single page) -->
+  <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            money: '#1a3951', // Deep Navy
+            mate: '#219cd9',  // Sky Blue
+            zakat: {
+              light: '#ecfdf5',
+              DEFAULT: '#10b981', // Emerald Green
+              dark: '#047857'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Premium custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+    .custom-gradient {
+      background: linear-gradient(135deg, #1a3951 0%, #112535 100%);
+    }
+    .mobile-screen {
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen">
+
+  <div id="app" class="flex flex-col min-h-screen">
+    
+    <!-- Top Bar: Demo Controller (Role Switcher simulating Nuxt.js pages) -->
+    <header class="bg-slate-900 text-white px-4 py-3 border-b border-slate-800 shrink-0 sticky top-0 z-50 shadow-md">
+      <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-3">
+        <!-- Brand Identity -->
+        <div class="flex items-center gap-3">
+          <div class="bg-white p-1.5 rounded-lg flex items-center justify-center shadow-inner">
+            <svg class="w-6 h-6 text-money" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m-3-2.818l.879-.659c1.171-.879 3.07-.879 4.242 0 1.172.879 1.172 2.303 0 3.182C13.536 22.25 12 21 12 21M9.013 9c0-1.172 1.172-2.303 2.757-2.303 1.586 0 2.757 1.13 2.757 2.303 0 1.172-1.171 2.303-2.757 2.303-1.586 0-2.757-1.13-2.757-2.303zM12 3v3"></path>
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-1.5">
+              <span class="font-extrabold tracking-tight text-white">Money<span class="text-mate">Mate</span></span>
+              <span class="bg-zakat text-[10px] text-white font-semibold px-1.5 py-0.5 rounded uppercase tracking-wider">Zakat</span>
+            </div>
+            <p class="text-[10px] text-slate-400">Transformasi Arsitektur Personal ke Multi-Aktor</p>
+          </div>
+        </div>
+
+        <!-- Nuxt simulated Loading Bar indicator -->
+        <div class="hidden md:flex items-center gap-2 bg-slate-800 px-3 py-1.5 rounded-full text-xs text-slate-300">
+          <span class="w-2.5 h-2.5 rounded-full bg-zakat animate-ping"></span>
+          <span>Status Real-time: <strong class="text-white">Sinkron (Cloud DB Terkoneksi)</strong></span>
+        </div>
+
+        <!-- Role Selector Buttons -->
+        <div class="flex flex-wrap items-center justify-center gap-1 bg-slate-800 p-1 rounded-xl">
+          <button 
+            @click="switchRole('amil')" 
+            :class="currentRole === 'amil' ? 'bg-zakat text-white shadow-lg font-semibold' : 'text-slate-300 hover:text-white hover:bg-slate-700'"
+            class="px-3 py-1.5 rounded-lg text-xs transition-all flex items-center gap-1">
+            📱 Amil (INF-03)
+          </button>
+          <button 
+            @click="switchRole('bendahara')" 
+            :class="currentRole === 'bendahara' ? 'bg-mate text-white shadow-lg font-semibold' : 'text-slate-300 hover:text-white hover:bg-slate-700'"
+            class="px-3 py-1.5 rounded-lg text-xs transition-all flex items-center gap-1">
+            💳 Bendahara
+          </button>
+          <button 
+            @click="switchRole('tim_data')" 
+            :class="currentRole === 'tim_data' ? 'bg-blue-600 text-white shadow-lg font-semibold' : 'text-slate-300 hover:text-white hover:bg-slate-700'"
+            class="px-3 py-1.5 rounded-lg text-xs transition-all flex items-center gap-1">
+            📊 Tim Data (INF-02)
+          </button>
+          <button 
+            @click="switchRole('ketua')" 
+            :class="currentRole === 'ketua' ? 'bg-money text-white shadow-lg font-semibold border border-slate-700' : 'text-slate-300 hover:text-white hover:bg-slate-700'"
+            class="px-3 py-1.5 rounded-lg text-xs transition-all flex items-center gap-1">
+            👑 Ketua (INF-01)
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Simulated Nuxt Page-Transition Bar -->
+    <div class="h-1 bg-gradient-to-r from-money via-mate to-zakat transition-all duration-500" :style="{ width: loadingBarWidth + '%' }"></div>
+
+    <!-- Main Workspace -->
+    <main class="grow flex flex-col p-4 md:p-6 max-w-7xl mx-auto w-full">
+      
+      <!-- HEADER EXPLANATION (Methodology Context Alert) -->
+      <div class="mb-6 bg-slate-100 border border-slate-200 rounded-2xl p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div>
+          <span class="bg-slate-200 text-slate-700 text-[10px] font-bold px-2 py-1 rounded uppercase tracking-wider">Demo Skenario Penelitian</span>
+          <h1 class="text-lg font-bold text-slate-800 mt-1">Uji Aliran Data Multi-Aktor (*User-Centered Design*)</h1>
+          <p class="text-xs text-slate-500 mt-0.5">Ubah peran di atas untuk mensimulasikan bagaimana aksi satu aktor langsung mengubah visualisasi aktor lainnya secara instan.</p>
+        </div>
+        <div class="bg-white px-4 py-2 rounded-xl shadow-sm border border-slate-200 flex items-center gap-3">
+          <div class="text-center">
+            <span class="block text-[10px] text-slate-400 uppercase font-semibold">Harga Patokan Beras (P_beras)</span>
+            <div class="flex items-center gap-1 justify-center mt-0.5">
+              <span class="text-xs font-bold text-slate-500">Rp</span>
+              <input type="number" v-model="pBeras" class="w-16 text-xs font-bold text-slate-800 border-b border-dashed border-slate-300 focus:outline-none focus:border-zakat" />
+              <span class="text-[10px] text-slate-400">/ Kg</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================================ -->
+      <!-- 1) AMIL LAPANGAN VIEW (SITI - INF-03) -->
+      <!-- ============================================ -->
+      <div v-if="currentRole === 'amil'" class="flex-1 flex flex-col items-center justify-center py-4">
+        <!-- Wrapper simulating a beautiful Mobile Screen Frame -->
+        <div class="w-full max-w-[390px] bg-white rounded-[40px] border-[12px] border-slate-800 mobile-screen flex flex-col relative aspect-[9/19] overflow-hidden">
+          
+          <!-- Phone Speaker/Camera Notch -->
+          <div class="absolute top-0 left-1/2 transform -translate-x-1/2 w-32 h-6 bg-slate-800 rounded-b-2xl z-30 flex items-center justify-center">
+            <div class="w-12 h-1 bg-slate-700 rounded-full mb-1"></div>
+          </div>
+
+          <!-- App Mobile Header -->
+          <div class="custom-gradient pt-8 pb-4 px-5 text-white flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <div class="w-8 h-8 rounded-full bg-zakat flex items-center justify-center font-bold text-sm text-white">S</div>
+              <div>
+                <h4 class="text-xs font-bold leading-tight">Siti (Amil Lapangan)</h4>
+                <p class="text-[9px] text-slate-300">Loket: Masjid Jami' (INF-03)</p>
+              </div>
+            </div>
+            <button class="text-xs text-slate-300 hover:text-white bg-slate-800/50 px-2 py-1 rounded">Keluar</button>
+          </div>
+
+          <!-- App Content Area (Form Entry Zakat - FR-01) -->
+          <div class="flex-1 overflow-y-auto p-5 bg-slate-50 space-y-4 pb-8">
+            <div class="bg-zakat-light border border-zakat/20 rounded-2xl p-3.5">
+              <div class="flex items-center gap-2 text-zakat-dark font-bold text-xs mb-1">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                <span>FORM ENTRI TRANSAKSI ZAKAT FITRAH</span>
+              </div>
+              <p class="text-[10px] text-slate-500 leading-relaxed">Masukkan data pembayaran muzakki secara langsung tanpa menggunakan blanko kertas manual.</p>
+            </div>
+
+            <!-- Form Inputs -->
+            <div class="space-y-3">
+              <!-- Name Input -->
+              <div>
+                <label class="block text-[10px] font-bold text-slate-500 uppercase tracking-wide mb-1">Nama Lengkap Muzakki</label>
+                <input 
+                  type="text" 
+                  v-model="newTx.name"
+                  placeholder="Contoh: Ahmad Fauzi"
+                  class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs focus:outline-none focus:border-zakat focus:ring-1 focus:ring-zakat transition-all" />
+              </div>
+
+              <!-- Zakat Type (Radio Buttons) -->
+              <div>
+                <label class="block text-[10px] font-bold text-slate-500 uppercase tracking-wide mb-1">Jenis Zakat Fitrah</label>
+                <div class="grid grid-cols-2 gap-2">
+                  <button 
+                    @click="newTx.type = 'Beras'" 
+                    :class="newTx.type === 'Beras' ? 'border-zakat bg-zakat-light text-zakat-dark font-bold' : 'border-slate-200 bg-white text-slate-600'"
+                    class="py-2.5 px-3 rounded-xl border text-xs text-center transition-all flex items-center justify-center gap-2">
+                    🌾 Beras (Fisik)
+                  </button>
+                  <button 
+                    @click="newTx.type = 'Rupiah'" 
+                    :class="newTx.type === 'Rupiah' ? 'border-zakat bg-zakat-light text-zakat-dark font-bold' : 'border-slate-200 bg-white text-slate-600'"
+                    class="py-2.5 px-3 rounded-xl border text-xs text-center transition-all flex items-center justify-center gap-2">
+                    💵 Rupiah (Uang)
+                  </button>
+                </div>
+              </div>
+
+              <!-- Number of Souls (Counter) -->
+              <div>
+                <label class="block text-[10px] font-bold text-slate-500 uppercase tracking-wide mb-1.5">Jumlah Jiwa (Muzakki)</label>
+                <div class="flex items-center justify-between bg-white border border-slate-200 rounded-xl p-1">
+                  <button 
+                    @click="decrementSouls" 
+                    class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-sm font-bold text-slate-600 focus:outline-none">-</button>
+                  <span class="text-sm font-bold text-slate-800">{{ newTx.souls }} Jiwa</span>
+                  <button 
+                    @click="incrementSouls" 
+                    class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-sm font-bold text-slate-600 focus:outline-none">+</button>
+                </div>
+              </div>
+
+              <!-- Real-time Formulaic Recapitulation (Equation 1 implementation) -->
+              <div class="bg-slate-100 rounded-2xl p-3 border border-slate-200/60 space-y-2">
+                <div class="text-[10px] font-bold text-slate-400 uppercase tracking-wide">Rekapitulasi Kalkulasi Otomatis (Pers. 1)</div>
+                <div class="flex justify-between items-center text-xs">
+                  <span class="text-slate-500">Kuantitas Beras:</span>
+                  <strong class="text-slate-800">{{ calculatedWeight }} Kg</strong>
+                </div>
+                <div class="flex justify-between items-center text-xs">
+                  <span class="text-slate-500">Setara Rupiah:</span>
+                  <strong class="text-zakat font-bold">Rp {{ calculatedCashFormatted }}</strong>
+                </div>
+                <div class="pt-1.5 border-t border-slate-200 text-[8px] text-slate-400 italic text-center">
+                  V_rupiah = J_jiwa * {{ pBeras }} * 2.5
+                </div>
+              </div>
+            </div>
+
+            <!-- Submit Button -->
+            <button 
+              @click="submitTransaction"
+              :disabled="!newTx.name"
+              class="w-full py-3 bg-zakat text-white rounded-xl text-xs font-bold hover:bg-zakat-dark transition-all shadow-md disabled:bg-slate-300 disabled:shadow-none flex items-center justify-center gap-2">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path></svg>
+              <span>SIMPAN & KIRIM TRANSAKSI</span>
+            </button>
+          </div>
+
+          <!-- Virtual Navigation Bar Home Indicator -->
+          <div class="absolute bottom-1 left-1/2 transform -translate-x-1/2 w-32 h-1 bg-slate-800 rounded-full"></div>
+        </div>
+
+        <!-- Simulated Struk Digital Modal (FR-02) -->
+        <div v-if="showSuccessModal" class="fixed inset-0 bg-slate-900/80 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+          <div class="bg-white rounded-3xl max-w-sm w-full overflow-hidden shadow-2xl border border-slate-100 animate-in fade-in zoom-in duration-200">
+            <!-- Header Struk -->
+            <div class="bg-zakat text-white p-5 text-center relative">
+              <div class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-2 text-2xl">⚡</div>
+              <h3 class="font-bold text-sm">Transaksi Berhasil!</h3>
+              <p class="text-[10px] text-emerald-100 mt-0.5">Struk Digital Telah Diterbitkan (FR-02)</p>
+            </div>
+            <!-- Body Struk -->
+            <div class="p-5 space-y-4 text-xs relative">
+              <!-- Decorative Scissors cut -->
+              <div class="absolute -top-1.5 left-0 right-0 h-3 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-white via-transparent to-transparent"></div>
+              
+              <div class="text-center border-b border-dashed border-slate-200 pb-3">
+                <span class="text-[10px] text-slate-400 font-bold uppercase tracking-widest">MONEYMATE ZAKAT</span>
+                <p class="text-[10px] text-slate-500 font-mono mt-0.5">ID: {{ lastCreatedTx.id }}</p>
+              </div>
+
+              <div class="space-y-2 font-mono">
+                <div class="flex justify-between"><span class="text-slate-400">Muzakki:</span><span class="text-slate-800 font-semibold">{{ lastCreatedTx.name }}</span></div>
+                <div class="flex justify-between"><span class="text-slate-400">Jenis:</span><span class="text-slate-800">{{ lastCreatedTx.type }}</span></div>
+                <div class="flex justify-between"><span class="text-slate-400">Jiwa:</span><span class="text-slate-800">{{ lastCreatedTx.souls }} Orang</span></div>
+                <div class="flex justify-between"><span class="text-slate-400">Berat:</span><span class="text-slate-800">{{ lastCreatedTx.qty }} Kg</span></div>
+                <div class="flex justify-between"><span class="text-slate-400">Setara Kas:</span><span class="text-slate-800">Rp {{ formatCurrency(lastCreatedTx.equivCash) }}</span></div>
+                <div class="flex justify-between"><span class="text-slate-400">Amil:</span><span class="text-slate-800">{{ lastCreatedTx.amil }}</span></div>
+              </div>
+
+              <div class="bg-amber-50 border border-amber-200 rounded-xl p-2 text-[10px] text-amber-700 leading-relaxed text-center">
+                <strong>Status: MENUNGGU VERIFIKASI</strong><br>
+                Silakan setor dana fisik/logistik ke Bendahara.
+              </div>
+
+              <div class="flex gap-2">
+                <button @click="showSuccessModal = false" class="flex-1 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-lg transition-all text-center">Tutup</button>
+                <button @click="simulateWhatsAppShare" class="flex-1 py-2 bg-zakat hover:bg-zakat-dark text-white font-bold rounded-lg transition-all text-center flex items-center justify-center gap-1">
+                  <span>Share WA</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================================ -->
+      <!-- 2) BENDAHARA VIEW (PANEL REKONSILIASI SATU KLIK - FR-03) -->
+      <!-- ============================================ -->
+      <div v-if="currentRole === 'bendahara'" class="flex-1 space-y-6">
+        <!-- Title and Quick Stats -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-xl font-bold text-money flex items-center gap-2">
+              <span>💳 Panel Rekonsiliasi Keuangan</span>
+              <span class="text-xs bg-mate/10 text-mate px-2 py-0.5 rounded font-medium">Satu Klik (FR-03)</span>
+            </h2>
+            <p class="text-xs text-slate-500">Cocokkan uang kas fisik atau beras dengan catatan digital amil dari lapangan secara langsung.</p>
+          </div>
+          <!-- Internal Stats for Bendahara -->
+          <div class="flex gap-2">
+            <div class="bg-white p-3 border border-slate-200 rounded-2xl flex items-center gap-3">
+              <div class="w-8 h-8 rounded-full bg-amber-100 flex items-center justify-center text-amber-600">⏳</div>
+              <div>
+                <span class="block text-[9px] text-slate-400 font-bold uppercase">Butuh Verifikasi</span>
+                <span class="text-xs font-bold text-slate-800">{{ pendingTransactions.length }} Transaksi</span>
+              </div>
+            </div>
+            <div class="bg-white p-3 border border-slate-200 rounded-2xl flex items-center gap-3">
+              <div class="w-8 h-8 rounded-full bg-zakat-light flex items-center justify-center text-zakat">✓</div>
+              <div>
+                <span class="block text-[9px] text-slate-400 font-bold uppercase">Kas Tervalidasi</span>
+                <span class="text-xs font-bold text-slate-800">Rp {{ formatCurrency(totalValidatedCash) }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pending Transactions Queue (FR-03 UI) -->
+        <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm">
+          <div class="p-4 border-b border-slate-100 bg-slate-50 flex items-center justify-between">
+            <span class="text-xs font-bold text-slate-600 uppercase tracking-wider">Antrean Transaksi Menunggu Persetujuan (Pending Queue)</span>
+            <span class="text-[10px] text-slate-400 font-medium">Diurutkan berdasarkan yang terbaru</span>
+          </div>
+          
+          <div v-if="pendingTransactions.length === 0" class="p-12 text-center">
+            <span class="text-4xl">🎉</span>
+            <h4 class="text-sm font-bold text-slate-700 mt-2">Semua Transaksi Selesai Direkonsiliasi</h4>
+            <p class="text-xs text-slate-400 mt-1">Tidak ada transaksi tertunda yang harus dicocokkan bendahara saat ini.</p>
+          </div>
+
+          <div v-else class="divide-y divide-slate-100">
+            <div v-for="tx in pendingTransactions" :key="tx.id" class="p-4 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:bg-slate-50/50 transition-all">
+              <div class="flex items-start gap-3">
+                <div class="w-10 h-10 rounded-xl bg-amber-50 flex items-center justify-center text-amber-600 font-bold text-sm shrink-0">
+                  {{ tx.type === 'Beras' ? '🌾' : '💵' }}
+                </div>
+                <div>
+                  <div class="flex items-center gap-2">
+                    <h4 class="text-xs font-bold text-slate-800">{{ tx.name }}</h4>
+                    <span class="bg-amber-100 text-amber-700 text-[8px] font-bold px-1.5 py-0.5 rounded uppercase">{{ tx.id }}</span>
+                  </div>
+                  <p class="text-[10px] text-slate-400 mt-0.5">Dientri oleh Amil: <strong>{{ tx.amil }}</strong> | {{ tx.timestamp }}</p>
+                  <div class="flex items-center gap-4 mt-1.5">
+                    <span class="text-[10px] text-slate-500 flex items-center gap-1">👨‍👩‍👧‍👦 {{ tx.souls }} Jiwa</span>
+                    <span class="text-[10px] text-slate-500 flex items-center gap-1">📦 {{ tx.qty }} Kg Beras</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Financial Match and Action Button -->
+              <div class="flex items-center justify-between md:justify-end gap-6 border-t md:border-none pt-2 md:pt-0">
+                <div class="text-left md:text-right">
+                  <span class="block text-[9px] text-slate-400 uppercase font-bold">Harus Dicocokkan (Setara)</span>
+                  <span class="text-xs font-bold text-zakat font-mono">Rp {{ formatCurrency(tx.equivCash) }}</span>
+                </div>
+                <!-- One-click reconciliation button -->
+                <button 
+                  @click="validateTransaction(tx.id)"
+                  class="bg-mate hover:bg-mate/90 text-white font-bold text-xs py-2 px-4 rounded-xl shadow-md transition-all flex items-center gap-1.5 shrink-0">
+                  <span>Setujui (Cocok)</span>
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================================ -->
+      <!-- 3) TIM DATA VIEW (MONITORING & DETEKSI ANOMALI - FR-04, FR-05) -->
+      <!-- ============================================ -->
+      <div v-if="currentRole === 'tim_data'" class="flex-1 space-y-6">
+        <!-- Dashboard Header -->
+        <div>
+          <h2 class="text-xl font-bold text-slate-800 flex items-center gap-2">
+            <span>📊 Konsolidasi Data Real-Time & Deteksi Anomali</span>
+            <span class="text-xs bg-blue-100 text-blue-700 px-2 py-0.5 rounded font-medium">Tim Data (FR-04, FR-05)</span>
+          </h2>
+          <p class="text-xs text-slate-500">Meniadakan proses transkripsi lembar kertas ke spreadsheet. Data terkonsolidasi otomatis dari hulu ke basis data cloud.</p>
+        </div>
+
+        <!-- Anomaly Detection Warning Banner (FR-05 Integration) -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <!-- Main Table and Search -->
+          <div class="lg:col-span-2 space-y-4">
+            <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm">
+              <div class="p-4 border-b border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-3">
+                <span class="text-xs font-bold text-slate-600 uppercase">Daftar Transaksi Konsolidasi (Cloud Database)</span>
+                <!-- Search input -->
+                <input 
+                  type="text" 
+                  v-model="searchTerm" 
+                  placeholder="Cari Muzakki..." 
+                  class="px-3 py-1.5 text-xs border border-slate-200 rounded-xl focus:outline-none focus:border-blue-500 w-full sm:w-48" />
+              </div>
+
+              <!-- Data Table -->
+              <div class="overflow-x-auto">
+                <table class="w-full text-xs text-left">
+                  <thead class="bg-slate-50 text-slate-500 uppercase font-bold text-[10px] border-b border-slate-100">
+                    <tr>
+                      <th class="px-4 py-3">ID / Muzakki</th>
+                      <th class="px-4 py-3">Tipe</th>
+                      <th class="px-4 py-3">Jiwa</th>
+                      <th class="px-4 py-3">Beras (Kg)</th>
+                      <th class="px-4 py-3">Uang (Rp)</th>
+                      <th class="px-4 py-3">Status</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-100">
+                    <tr v-for="tx in filteredTransactions" :key="tx.id" class="hover:bg-slate-50/50 transition-all">
+                      <td class="px-4 py-3">
+                        <span class="block font-bold text-slate-800">{{ tx.name }}</span>
+                        <span class="text-[9px] text-slate-400 font-mono">{{ tx.id }}</span>
+                      </td>
+                      <td class="px-4 py-3">{{ tx.type }}</td>
+                      <td class="px-4 py-3 font-semibold">{{ tx.souls }}</td>
+                      <td class="px-4 py-3 font-mono">{{ tx.qty }} Kg</td>
+                      <td class="px-4 py-3 font-mono">Rp {{ formatCurrency(tx.equivCash) }}</td>
+                      <td class="px-4 py-3">
+                        <span 
+                          :class="tx.status === 'Tervalidasi' ? 'bg-zakat-light text-zakat-dark' : 'bg-amber-50 text-amber-700'"
+                          class="px-2 py-0.5 rounded-full text-[9px] font-bold">
+                          {{ tx.status }}
+                        </span>
+                      </td>
+                    </tr>
+                    <tr v-if="filteredTransactions.length === 0">
+                      <td colspan="6" class="p-8 text-center text-slate-400">Muzakki tidak ditemukan.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Anomaly Panel (FR-05) and Stats -->
+          <div class="space-y-4">
+            <!-- FR-05 Anomaly Box -->
+            <div class="bg-white border border-red-200 rounded-2xl overflow-hidden shadow-sm">
+              <div class="p-4 bg-red-50 border-b border-red-100 flex items-center justify-between">
+                <span class="text-xs font-bold text-red-800 uppercase flex items-center gap-1.5">
+                  <span>🚨 Deteksi Anomali Validasi</span>
+                  <span class="bg-red-200 text-red-900 text-[8px] font-bold px-1.5 py-0.5 rounded-full">FR-05</span>
+                </span>
+                <span class="text-[9px] text-red-500 font-bold">Algoritmik</span>
+              </div>
+              <div class="p-4 space-y-3">
+                <p class="text-[10px] text-slate-500 leading-relaxed">
+                  Sistem otomatis menguji integritas nominal. Bendera merah (*error-flag*) dipicu jika input transaksi tidak lazim (misalnya jumlah jiwa > 8 dalam satu KK).
+                </p>
+                
+                <div v-if="anomalousTransactions.length === 0" class="p-4 bg-emerald-50 border border-emerald-100 rounded-xl text-center text-emerald-800 text-[10px] font-semibold">
+                  ✓ Sempurna: Tidak Ada Anomali Data yang Terdeteksi.
+                </div>
+
+                <div v-else class="space-y-2">
+                  <div v-for="tx in anomalousTransactions" :key="tx.id" class="p-3 bg-red-50/50 border border-red-200 rounded-xl flex items-start gap-2">
+                    <span class="text-sm">⚠️</span>
+                    <div>
+                      <div class="flex items-center gap-1.5">
+                        <span class="text-xs font-bold text-red-800">{{ tx.name }}</span>
+                        <span class="bg-red-100 text-red-900 text-[8px] px-1 py-0.2 rounded font-mono font-bold">{{ tx.id }}</span>
+                      </div>
+                      <p class="text-[9px] text-red-700 mt-0.5">Jumlah Jiwa Ekstrem: <strong>{{ tx.souls }} Jiwa</strong> (Nominal setara: Rp {{ formatCurrency(tx.equivCash) }})</p>
+                      <button @click="dismissAnomaly(tx.id)" class="text-[9px] text-slate-500 hover:text-slate-800 underline mt-1.5 font-bold">Abaikan & Verifikasi Integritas</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Stats Overview Card -->
+            <div class="bg-money text-white rounded-2xl p-4 shadow-md space-y-4">
+              <span class="text-[10px] text-slate-400 uppercase font-bold tracking-wider">Agregasi Real-time Database</span>
+              <div class="grid grid-cols-2 gap-4">
+                <div>
+                  <span class="block text-[9px] text-slate-400 uppercase font-semibold">Total Beras</span>
+                  <span class="text-lg font-bold font-mono">{{ totalBerasKg }} Kg</span>
+                </div>
+                <div>
+                  <span class="block text-[9px] text-slate-400 uppercase font-semibold">Total Rupiah</span>
+                  <span class="text-lg font-bold font-mono">Rp {{ formatCurrency(totalRupiahCash) }}</span>
+                </div>
+              </div>
+              <div class="pt-3 border-t border-slate-700 text-center">
+                <span class="text-[10px] text-mate">Membantu mengurangi kelelahan input berulang</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================================ -->
+      <!-- 4) KETUA BADAN ZAKAT VIEW (EXECUTIVE DASHBOARD - FR-06, FR-07) -->
+      <!-- ============================================ -->
+      <div v-if="currentRole === 'ketua'" class="flex-1 space-y-6">
+        <!-- Title & Otorisasi Button Section -->
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-xl font-bold text-money flex items-center gap-2">
+              <span>👑 Executive Dashboard Real-Time</span>
+              <span class="text-xs bg-emerald-100 text-zakat-dark px-2 py-0.5 rounded font-medium">Ketua (FR-06, FR-07)</span>
+            </h2>
+            <p class="text-xs text-slate-500">Membantu Pimpinan mengawasi status logistik siap distribusi secara instan dan aman dari detik ke detik.</p>
+          </div>
+          <!-- Otorisasi Cetak Laporan Button (FR-07) -->
+          <button 
+            @click="triggerOtorisasiPDF"
+            class="bg-zakat hover:bg-zakat-dark text-white font-bold text-xs py-3 px-5 rounded-xl shadow-lg transition-all flex items-center justify-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+            <span>OTORISASI LAPORAN (FR-07)</span>
+          </button>
+        </div>
+
+        <!-- Metrics Grid (FR-06 Cards) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <!-- Card 1: Muzakki -->
+          <div class="bg-white border border-slate-200 p-4 rounded-2xl flex items-center gap-4 shadow-sm">
+            <div class="w-12 h-12 rounded-xl bg-zakat-light text-zakat flex items-center justify-center text-xl shrink-0">👥</div>
+            <div>
+              <span class="block text-[10px] text-slate-400 font-bold uppercase tracking-wider">Total Muzakki</span>
+              <span class="text-lg font-bold text-slate-800">{{ transactions.length }} Orang</span>
+              <span class="block text-[8px] text-slate-400 mt-0.5">Seluruh Loket Operasional</span>
+            </div>
+          </div>
+          
+          <!-- Card 2: Beras -->
+          <div class="bg-white border border-slate-200 p-4 rounded-2xl flex items-center gap-4 shadow-sm">
+            <div class="w-12 h-12 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-xl shrink-0">🌾</div>
+            <div>
+              <span class="block text-[10px] text-slate-400 font-bold uppercase tracking-wider">Logistik Beras</span>
+              <span class="text-lg font-bold text-slate-800">{{ totalBerasKg }} Kg</span>
+              <span class="block text-[8px] text-slate-400 mt-0.5">Terkumpul di Gudang</span>
+            </div>
+          </div>
+
+          <!-- Card 3: Rupiah -->
+          <div class="bg-white border border-slate-200 p-4 rounded-2xl flex items-center gap-4 shadow-sm">
+            <div class="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-xl shrink-0">💵</div>
+            <div>
+              <span class="block text-[10px] text-slate-400 font-bold uppercase tracking-wider">Dana Rupiah</span>
+              <span class="text-lg font-bold text-slate-800">Rp {{ formatCurrency(totalRupiahCash) }}</span>
+              <span class="block text-[8px] text-slate-400 mt-0.5">Rekonsiliasi Bank & Kas</span>
+            </div>
+          </div>
+
+          <!-- Card 4: Progress Alokasi Syariat -->
+          <div class="bg-white border border-slate-200 p-4 rounded-2xl flex items-center gap-4 shadow-sm">
+            <div class="w-12 h-12 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center text-xl shrink-0">🎯</div>
+            <div>
+              <span class="block text-[10px] text-slate-400 font-bold uppercase tracking-wider">Target Akumulasi</span>
+              <span class="text-lg font-bold text-slate-800">{{ percentageOfTarget }}%</span>
+              <span class="block text-[8px] text-slate-400 mt-0.5">Menuju Idul Fitri 1 Syawal</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Main Chart and Table Preview -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <!-- Interactive SVG Dashboard Chart -->
+          <div class="lg:col-span-2 bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-4">
+            <div class="flex items-center justify-between">
+              <div>
+                <span class="text-xs font-bold text-slate-600 uppercase">Tren Akumulasi Harian</span>
+                <p class="text-[10px] text-slate-400 mt-0.5">Agregasi grafik data terverifikasi (Update Otomatis)</p>
+              </div>
+              <div class="flex items-center gap-2 text-[10px]">
+                <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-zakat"></span> Beras</span>
+                <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-mate"></span> Rupiah</span>
+              </div>
+            </div>
+
+            <!-- SVG Line/Area Chart Representation -->
+            <div class="relative h-64 bg-slate-50 rounded-2xl border border-slate-100 p-4 flex items-end">
+              <!-- Grid lines -->
+              <div class="absolute inset-x-4 top-10 border-b border-slate-200/50 text-[8px] text-slate-400 pt-0.5">Rp 12.000k / 750Kg</div>
+              <div class="absolute inset-x-4 top-24 border-b border-slate-200/50 text-[8px] text-slate-400 pt-0.5">Rp 8.000k / 500Kg</div>
+              <div class="absolute inset-x-4 top-38 border-b border-slate-200/50 text-[8px] text-slate-400 pt-0.5">Rp 4.000k / 250Kg</div>
+
+              <!-- Bar Charts simulating relative heights -->
+              <div class="w-full h-full flex items-end justify-around relative pt-8 px-4">
+                <div class="flex flex-col items-center gap-1">
+                  <div class="w-6 bg-zakat/30 rounded-t h-16 relative hover:opacity-80 transition-all">
+                    <div class="absolute inset-x-0 bottom-0 bg-zakat h-10 rounded-t"></div>
+                  </div>
+                  <span class="text-[9px] text-slate-400">H-5</span>
+                </div>
+                <div class="flex flex-col items-center gap-1">
+                  <div class="w-6 bg-zakat/30 rounded-t h-28 relative hover:opacity-80 transition-all">
+                    <div class="absolute inset-x-0 bottom-0 bg-zakat h-20 rounded-t"></div>
+                  </div>
+                  <span class="text-[9px] text-slate-400">H-4</span>
+                </div>
+                <div class="flex flex-col items-center gap-1">
+                  <div class="w-6 bg-zakat/30 rounded-t h-36 relative hover:opacity-80 transition-all">
+                    <div class="absolute inset-x-0 bottom-0 bg-zakat h-28 rounded-t"></div>
+                  </div>
+                  <span class="text-[9px] text-slate-400">H-3</span>
+                </div>
+                <div class="flex flex-col items-center gap-1">
+                  <div class="w-6 bg-zakat/30 rounded-t h-48 relative hover:opacity-80 transition-all">
+                    <div class="absolute inset-x-0 bottom-0 bg-zakat h-38 rounded-t"></div>
+                  </div>
+                  <span class="text-[9px] text-slate-400">H-2</span>
+                </div>
+                <!-- Dynamic Bar (Controlled by interactive data!) -->
+                <div class="flex flex-col items-center gap-1">
+                  <div class="w-6 bg-mate/30 rounded-t h-56 relative hover:opacity-80 transition-all">
+                    <!-- Reactive height bound to calculations -->
+                    <div class="absolute inset-x-0 bottom-0 bg-mate rounded-t" :style="{ height: Math.min(100, (totalValidatedCash / 3000000) * 100) + '%' }"></div>
+                  </div>
+                  <span class="text-[9px] text-slate-800 font-bold">Hari Ini</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Mustahik Allocation Dashboard Summary -->
+          <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-4">
+            <span class="text-xs font-bold text-slate-600 uppercase">Perencanaan Alokasi Logistik</span>
+            <p class="text-[10px] text-slate-500 leading-relaxed">Status ketersediaan dana logistik dibandingkan dengan alokasi target mustahik internal lembaga.</p>
+
+            <div class="space-y-3.5">
+              <!-- Beras allocation -->
+              <div>
+                <div class="flex justify-between text-[10px] mb-1">
+                  <span class="text-slate-500">🌾 Kuota Beras Terpenuhi:</span>
+                  <span class="font-bold text-slate-800">{{ totalBerasKg }} Kg / 600 Kg</span>
+                </div>
+                <div class="h-2 bg-slate-100 rounded-full overflow-hidden">
+                  <div class="bg-amber-500 h-full rounded-full transition-all duration-500" :style="{ width: Math.min(100, (totalBerasKg / 600) * 100) + '%' }"></div>
+                </div>
+              </div>
+
+              <!-- Rupiah allocation -->
+              <div>
+                <div class="flex justify-between text-[10px] mb-1">
+                  <span class="text-slate-500">💵 Dana Tunai Terpenuhi:</span>
+                  <span class="font-bold text-slate-800">Rp {{ formatCurrency(totalRupiahCash) }} / Rp 15 Jt</span>
+                </div>
+                <div class="h-2 bg-slate-100 rounded-full overflow-hidden">
+                  <div class="bg-blue-500 h-full rounded-full transition-all duration-500" :style="{ width: Math.min(100, (totalRupiahCash / 15000000) * 100) + '%' }"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-zakat-light border border-zakat/20 rounded-xl p-3 text-[10px] text-zakat-dark">
+              <strong>Analisis Taktis Pimpinan:</strong><br>
+              Kecepatan operasional meningkat. Rapat penentuan alokasi dapat didekatkan {{ percentageOfTarget > 70 ? 'sore ini' : 'segera' }} karena validasi berjalan asinkron.
+            </div>
+          </div>
+        </div>
+
+        <!-- Simulated Otorisasi Laporan PDF Modal (FR-07) -->
+        <div v-if="showOtorisasiModal" class="fixed inset-0 bg-slate-900/80 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+          <div class="bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl border border-slate-100 animate-in fade-in zoom-in duration-200">
+            <!-- Header -->
+            <div class="custom-gradient text-white p-5 flex items-center justify-between">
+              <div>
+                <h3 class="font-bold text-sm">Pratinjau Laporan Distribusi Zakat Fitrah</h3>
+                <p class="text-[10px] text-slate-400">Penerbitan Dokumen PDF Terstruktur (FR-07)</p>
+              </div>
+              <button @click="showOtorisasiModal = false" class="text-xs text-slate-400 hover:text-white bg-white/10 px-2 py-1 rounded">Kembali</button>
+            </div>
+            
+            <!-- Document Body Preview -->
+            <div class="p-6 bg-slate-100 max-h-96 overflow-y-auto">
+              <!-- A4 Simulated Page -->
+              <div class="bg-white border border-slate-300 p-6 shadow-md rounded-lg font-serif space-y-4 text-slate-800 text-xs">
+                
+                <!-- Kop Surat -->
+                <div class="text-center border-b-2 border-slate-800 pb-3 font-sans">
+                  <h2 class="text-sm font-bold uppercase tracking-wider">PANITIA TATA KELOLA ZAKAT FITRAH</h2>
+                  <p class="text-[9px] text-slate-500">Masjid Jami' & Yayasan Bina Ummah Lokal</p>
+                  <p class="text-[8px] text-slate-400">Sistem Pelaporan Tersinkronisasi MoneyMate Zakat</p>
+                </div>
+
+                <!-- Document Info -->
+                <div class="text-center font-bold font-sans my-2">
+                  LAPORAN AKUMULASI DAN STATUS KONSOLIDASI ZAKAT FITRAH<br>
+                  <span class="text-[10px] font-normal">Tahun 1447 H / 2026 M</span>
+                </div>
+
+                <!-- Summary Tables -->
+                <div class="space-y-2 font-sans text-[10px]">
+                  <p class="leading-relaxed">Berdasarkan data yang divalidasi hingga saat ini ({{ currentDateTime }}), berikut dilaporkan rekapitulasi akhir:</p>
+                  
+                  <table class="w-full text-left border-collapse border border-slate-300">
+                    <tr class="bg-slate-100">
+                      <th class="border border-slate-300 px-2 py-1">Deskripsi Logistik</th>
+                      <th class="border border-slate-300 px-2 py-1 text-right">Nilai Akumulasi</th>
+                    </tr>
+                    <tr>
+                      <td class="border border-slate-300 px-2 py-1">Total Pengumpulan Beras (Fisik)</td>
+                      <td class="border border-slate-300 px-2 py-1 text-right font-bold">{{ totalBerasKg }} Kg</td>
+                    </tr>
+                    <tr>
+                      <td class="border border-slate-300 px-2 py-1">Total Pengumpulan Dana Tunai (Rupiah)</td>
+                      <td class="border border-slate-300 px-2 py-1 text-right font-bold">Rp {{ formatCurrency(totalRupiahCash) }}</td>
+                    </tr>
+                    <tr>
+                      <td class="border border-slate-300 px-2 py-1">Total Akumulasi Setara Rupiah</td>
+                      <td class="border border-slate-300 px-2 py-1 text-right font-bold text-zakat">Rp {{ formatCurrency(totalValidatedCash) }}</td>
+                    </tr>
+                  </table>
+                </div>
+
+                <!-- E-Signature Section -->
+                <div class="pt-6 flex justify-between font-sans text-[9px]">
+                  <div>
+                    <span>Disetujui oleh Sistem,</span><br>
+                    <span class="text-slate-400">MoneyMate Zakat Security</span>
+                  </div>
+                  <div class="text-right flex flex-col items-end">
+                    <span>Ketua Badan Zakat Jami',</span>
+                    <!-- Verified Badge Graphic -->
+                    <div class="my-1 border border-zakat text-zakat bg-zakat-light text-[8px] font-bold px-1.5 py-0.5 rounded flex items-center gap-1">
+                      <span>✓ SIGNED BY INF-01</span>
+                    </div>
+                    <span class="font-bold">Ahmad (INF-01)</span>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+            <!-- Footer Action Bar -->
+            <div class="p-4 border-t border-slate-100 bg-slate-50 flex justify-between items-center">
+              <span class="text-[10px] text-slate-500">Memicu persetujuan distribusi logistik taktis sebelum salat Id.</span>
+              <button @click="executeDistributionPDF" class="bg-zakat hover:bg-zakat-dark text-white font-bold text-xs py-2 px-4 rounded-xl shadow transition-all">
+                Cetak & Distribusikan PDF (FR-07)
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- App Footer / Metodology Badge -->
+    <footer class="bg-white border-t border-slate-200 py-4 shrink-0 text-center text-xs text-slate-400 mt-auto">
+      <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+        <span>&copy; 2026 MoneyMate Zakat Research Team (Software Engineering).</span>
+        <div class="flex items-center gap-2">
+          <span class="bg-slate-100 text-slate-600 text-[9px] font-bold px-2 py-0.5 rounded">User-Centered Design (UCD)</span>
+          <span class="bg-slate-100 text-slate-600 text-[9px] font-bold px-2 py-0.5 rounded">BPR</span>
+          <span class="bg-slate-100 text-slate-600 text-[9px] font-bold px-2 py-0.5 rounded">Sinta 3/4 Ready</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Vue 3 Setup Script -->
+  <script>
+    const { createApp, ref, computed, onMounted } = Vue;
+
+    createApp({
+      setup() {
+        // Core Config
+        const pBeras = ref(16000); // Base price per Kg
+        const currentRole = ref('amil');
+        const loadingBarWidth = ref(0);
+        const searchTerm = ref('');
+
+        // Modal triggers
+        const showSuccessModal = ref(false);
+        const showOtorisasiModal = ref(false);
+
+        // Core Shared Transactions State
+        const transactions = ref([
+          { id: 'MMZ-001', name: 'Ahmad Fauzi', type: 'Beras', qty: 2.50, equivCash: 40000, souls: 1, status: 'Tervalidasi', timestamp: '2026-07-05 08:30:00', amil: 'Siti' },
+          { id: 'MMZ-002', name: 'Budi Santoso', type: 'Rupiah', qty: 10.00, equivCash: 160000, souls: 4, status: 'Menunggu Verifikasi', timestamp: '2026-07-05 09:15:00', amil: 'Siti' },
+          { id: 'MMZ-003', name: 'Hani Wijaya', type: 'Beras', qty: 7.50, equivCash: 120000, souls: 3, status: 'Menunggu Verifikasi', timestamp: '2026-07-05 09:40:00', amil: 'Siti' },
+          { id: 'MMZ-004', name: 'Muhammad Rizki (KK Besar)', type: 'Rupiah', qty: 25.00, equivCash: 400000, souls: 10, status: 'Menunggu Verifikasi', timestamp: '2026-07-05 09:42:15', amil: 'Siti' } // This KK Besar is flagged as anomaly (>8 souls)
+        ]);
+
+        // Form Temp Data (Amil)
+        const newTx = ref({
+          name: '',
+          type: 'Beras',
+          souls: 1,
+        });
+
+        const lastCreatedTx = ref({});
+
+        // Calculate dynamic values for form inputs (Equation 1 implementation)
+        const calculatedWeight = computed(() => {
+          return (newTx.value.souls * 2.5).toFixed(2);
+        });
+
+        const calculatedCash = computed(() => {
+          return newTx.value.souls * pBeras.value * 2.5;
+        });
+
+        const calculatedCashFormatted = computed(() => {
+          return formatCurrency(calculatedCash.value);
+        });
+
+        // Computed Stats for entire suite
+        const pendingTransactions = computed(() => {
+          return transactions.value.filter(t => t.status === 'Menunggu Verifikasi');
+        });
+
+        const validatedTransactions = computed(() => {
+          return transactions.value.filter(t => t.status === 'Tervalidasi');
+        });
+
+        const totalValidatedCash = computed(() => {
+          return validatedTransactions.value.reduce((sum, tx) => sum + tx.equivCash, 0);
+        });
+
+        const totalBerasKg = computed(() => {
+          // Total Kg for validated items of type 'Beras'
+          return validatedTransactions.value
+            .filter(t => t.type === 'Beras')
+            .reduce((sum, tx) => sum + tx.qty, 0)
+            .toFixed(2);
+        });
+
+        const totalRupiahCash = computed(() => {
+          // Total Rp for validated items of type 'Rupiah'
+          return validatedTransactions.value
+            .filter(t => t.type === 'Rupiah')
+            .reduce((sum, tx) => sum + tx.equivCash, 0);
+        });
+
+        const percentageOfTarget = computed(() => {
+          const target = 15000000; // Target Rp 15 Juta
+          const current = totalValidatedCash.value;
+          return Math.min(100, Math.round((current / target) * 100));
+        });
+
+        // FR-05 Anomaly Detection Algorithm (KK/Souls > 8)
+        const anomalousTransactions = computed(() => {
+          return transactions.value.filter(t => t.souls > 8);
+        });
+
+        // Filter and Search for Tim Data list View
+        const filteredTransactions = computed(() => {
+          if (!searchTerm.value) return transactions.value;
+          return transactions.value.filter(t => 
+            t.name.toLowerCase().includes(searchTerm.value.toLowerCase())
+          );
+        });
+
+        // Time Helpers
+        const currentDateTime = computed(() => {
+          const now = new Date();
+          return now.toLocaleString('id-ID', { dateStyle: 'long', timeStyle: 'short' });
+        });
+
+        // Methods
+        const incrementSouls = () => {
+          if (newTx.value.souls < 99) newTx.value.souls++;
+        };
+
+        const decrementSouls = () => {
+          if (newTx.value.souls > 1) newTx.value.souls--;
+        };
+
+        const formatCurrency = (val) => {
+          return new Intl.NumberFormat('id-ID').format(val);
+        };
+
+        const switchRole = (role) => {
+          // Simulates Nuxt loading routing transition
+          loadingBarWidth.value = 30;
+          const interval = setInterval(() => {
+            if (loadingBarWidth.value >= 100) {
+              clearInterval(interval);
+              currentRole.value = role;
+              setTimeout(() => {
+                loadingBarWidth.value = 0;
+              }, 300);
+            } else {
+              loadingBarWidth.value += 35;
+            }
+          }, 60);
+        };
+
+        // FR-01 Submit handler
+        const submitTransaction = () => {
+          const txId = `MMZ-${String(transactions.value.length + 1).padStart(3, '0')}`;
+          const now = new Date();
+          const timestampStr = now.toISOString().replace('T', ' ').substring(0, 19);
+
+          const created = {
+            id: txId,
+            name: newTx.value.name,
+            type: newTx.value.type,
+            qty: parseFloat(calculatedWeight.value),
+            equivCash: calculatedCash.value,
+            souls: newTx.value.souls,
+            status: 'Menunggu Verifikasi',
+            timestamp: timestampStr,
+            amil: 'Siti'
+          };
+
+          transactions.value.unshift(created);
+          lastCreatedTx.value = created;
+          showSuccessModal.value = true;
+
+          // Clear inputs
+          newTx.value.name = '';
+          newTx.value.type = 'Beras';
+          newTx.value.souls = 1;
+        };
+
+        // FR-03 One-click validate handler
+        const validateTransaction = (id) => {
+          const tx = transactions.value.find(t => t.id === id);
+          if (tx) {
+            tx.status = 'Tervalidasi';
+          }
+        };
+
+        // FR-05 Dismiss anomaly
+        const dismissAnomaly = (id) => {
+          const tx = transactions.value.find(t => t.id === id);
+          if (tx) {
+            // Lowering soul limit to prove anomaly resolves
+            tx.souls = 5; 
+            tx.qty = 12.5;
+            tx.equivCash = 5 * pBeras.value * 2.5;
+          }
+        };
+
+        const triggerOtorisasiPDF = () => {
+          showOtorisasiModal.value = true;
+        };
+
+        const executeDistributionPDF = () => {
+          showOtorisasiModal.value = false;
+          alert('Logistik PDF Berhasil Dicetak & Dikirim secara digital kepada Tim Distribusi untuk Tindakan Lapangan!');
+        };
+
+        const simulateWhatsAppShare = () => {
+          alert('Simulasi API: Struk digital dikirimkan ke nomor WhatsApp Muzakki via Gateway MoneyMate.');
+        };
+
+        return {
+          pBeras,
+          currentRole,
+          loadingBarWidth,
+          searchTerm,
+          showSuccessModal,
+          showOtorisasiModal,
+          transactions,
+          newTx,
+          lastCreatedTx,
+          calculatedWeight,
+          calculatedCash,
+          calculatedCashFormatted,
+          pendingTransactions,
+          validatedTransactions,
+          totalValidatedCash,
+          totalBerasKg,
+          totalRupiahCash,
+          percentageOfTarget,
+          anomalousTransactions,
+          filteredTransactions,
+          currentDateTime,
+          incrementSouls,
+          decrementSouls,
+          formatCurrency,
+          switchRole,
+          submitTransaction,
+          validateTransaction,
+          dismissAnomaly,
+          triggerOtorisasiPDF,
+          executeDistributionPDF,
+          simulateWhatsAppShare
+        };
+      }
+    }).mount('#app');
+  </script>
+</body>
+</html>
