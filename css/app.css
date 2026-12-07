@@ -1,0 +1,22 @@
+/* Font lokal (Plus Jakarta Sans, latin) — tanpa Google Fonts */
+@font-face{font-family:'Plus Jakarta Sans';font-weight:400;font-display:swap;src:url(../fonts/plus-jakarta-sans-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Plus Jakarta Sans';font-weight:600;font-display:swap;src:url(../fonts/plus-jakarta-sans-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Plus Jakarta Sans';font-weight:700;font-display:swap;src:url(../fonts/plus-jakarta-sans-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Plus Jakarta Sans';font-weight:800;font-display:swap;src:url(../fonts/plus-jakarta-sans-latin-800-normal.woff2) format('woff2')}
+
+[v-cloak]{display:none}
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-track{background:#f1f5f9}
+::-webkit-scrollbar-thumb{background:#cbd5e1;border-radius:4px}
+::-webkit-scrollbar-thumb:hover{background:#94a3b8}
+.custom-gradient{background:linear-gradient(135deg,#1a3951 0%,#112535 100%)}
+.mobile-screen{box-shadow:0 25px 50px -12px rgba(0,0,0,.25)}
+
+/* Cetak laporan: hanya #print-root (salinan lembar laporan) yang tampil */
+#print-root{display:none}
+@media print{
+  body.printing>*:not(#print-root){display:none!important}
+  body.printing #print-root{display:block}
+  body.printing #print-root .report-sheet{box-shadow:none;border:0;padding:0}
+  @page{size:A4;margin:16mm}
+}

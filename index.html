@@ -3,64 +3,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MoneyMate Zakat - High Fidelity Interactive Prototype</title>
-  <!-- Google Fonts: Plus Jakarta Sans for premium modern dashboard look -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Vue 3 CDN (Simulates Nuxt.js reactivity on a single page) -->
-  <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Plus Jakarta Sans', 'sans-serif'],
-          },
-          colors: {
-            money: '#1a3951', // Deep Navy
-            mate: '#219cd9',  // Sky Blue
-            zakat: {
-              light: '#ecfdf5',
-              DEFAULT: '#10b981', // Emerald Green
-              dark: '#047857'
-            }
-          }
-        }
-      }
-    }
-  </script>
-  <style>
-    /* Premium custom scrollbar */
-    ::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #f1f5f9;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #cbd5e1;
-      border-radius: 4px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #94a3b8;
-    }
-    .custom-gradient {
-      background: linear-gradient(135deg, #1a3951 0%, #112535 100%);
-    }
-    .mobile-screen {
-      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
-    }
-  </style>
+  <meta name="theme-color" content="#1a3951">
+  <meta name="description" content="MoneyMate Zakat: manajemen Zakat Fitrah multi-aktor (Amil, Bendahara, Tim Data, Ketua).">
+  <title>MoneyMate Zakat — Manajemen Zakat Fitrah Multi-Aktor</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/tailwind.css">
+  <link rel="stylesheet" href="css/app.css">
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased min-h-screen">
 
-  <div id="app" class="flex flex-col min-h-screen">
+  <div id="app" v-cloak class="flex flex-col min-h-screen">
     
-    <!-- Top Bar: Demo Controller (Role Switcher simulating Nuxt.js pages) -->
+    <!-- Top Bar: Pemilih Peran -->
     <header class="bg-slate-900 text-white px-4 py-3 border-b border-slate-800 shrink-0 sticky top-0 z-50 shadow-md">
       <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-3">
         <!-- Brand Identity -->
@@ -79,12 +33,13 @@
           </div>
         </div>
 
-        <!-- Nuxt simulated Loading Bar indicator -->
+        <!-- Indikator penyimpanan -->
         <div class="hidden md:flex items-center gap-2 bg-slate-800 px-3 py-1.5 rounded-full text-xs text-slate-300">
           <span class="w-2.5 h-2.5 rounded-full bg-zakat animate-ping"></span>
-          <span>Status Real-time: <strong class="text-white">Sinkron (Cloud DB Terkoneksi)</strong></span>
+          <span>Penyimpanan: <strong class="text-white">Tersimpan di perangkat ini</strong></span>
         </div>
 
+        <button @click="showSettings = true" aria-label="Pengaturan dan data" class="px-3 py-1.5 rounded-lg text-xs bg-slate-800 text-slate-300 hover:text-white hover:bg-slate-700 transition-all">⚙️ Pengaturan &amp; Data</button>
         <!-- Role Selector Buttons -->
         <div class="flex flex-wrap items-center justify-center gap-1 bg-slate-800 p-1 rounded-xl">
           <button 
@@ -115,7 +70,7 @@
       </div>
     </header>
 
-    <!-- Simulated Nuxt Page-Transition Bar -->
+    <!-- Bilah transisi antar peran -->
     <div class="h-1 bg-gradient-to-r from-money via-mate to-zakat transition-all duration-500" :style="{ width: loadingBarWidth + '%' }"></div>
 
     <!-- Main Workspace -->
@@ -124,16 +79,16 @@
       <!-- HEADER EXPLANATION (Methodology Context Alert) -->
       <div class="mb-6 bg-slate-100 border border-slate-200 rounded-2xl p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div>
-          <span class="bg-slate-200 text-slate-700 text-[10px] font-bold px-2 py-1 rounded uppercase tracking-wider">Demo Skenario Penelitian</span>
-          <h1 class="text-lg font-bold text-slate-800 mt-1">Uji Aliran Data Multi-Aktor (*User-Centered Design*)</h1>
-          <p class="text-xs text-slate-500 mt-0.5">Ubah peran di atas untuk mensimulasikan bagaimana aksi satu aktor langsung mengubah visualisasi aktor lainnya secara instan.</p>
+          <span class="bg-slate-200 text-slate-700 text-[10px] font-bold px-2 py-1 rounded uppercase tracking-wider">Alur Kerja Multi-Aktor</span>
+          <h1 class="text-lg font-bold text-slate-800 mt-1">Alur Data Zakat Fitrah Multi-Aktor</h1>
+          <p class="text-xs text-slate-500 mt-0.5">Pilih peran di atas. Setiap aksi (setor, validasi, tinjau anomali) langsung tampil di peran lain pada browser yang sama, termasuk antar tab.</p>
         </div>
         <div class="bg-white px-4 py-2 rounded-xl shadow-sm border border-slate-200 flex items-center gap-3">
           <div class="text-center">
             <span class="block text-[10px] text-slate-400 uppercase font-semibold">Harga Patokan Beras (P_beras)</span>
             <div class="flex items-center gap-1 justify-center mt-0.5">
               <span class="text-xs font-bold text-slate-500">Rp</span>
-              <input type="number" v-model="pBeras" class="w-16 text-xs font-bold text-slate-800 border-b border-dashed border-slate-300 focus:outline-none focus:border-zakat" />
+              <input type="number" v-model="pBeras" min="0" aria-label="Harga beras per kg" class="w-20 text-xs font-bold text-slate-800 border-b border-dashed border-slate-300 focus:outline-none focus:border-zakat" />
               <span class="text-[10px] text-slate-400">/ Kg</span>
             </div>
           </div>
@@ -157,7 +112,7 @@
             <div class="flex items-center gap-2">
               <div class="w-8 h-8 rounded-full bg-zakat flex items-center justify-center font-bold text-sm text-white">S</div>
               <div>
-                <h4 class="text-xs font-bold leading-tight">Siti (Amil Lapangan)</h4>
+                <h4 class="text-xs font-bold leading-tight">{{ amilName }} (Amil Lapangan)</h4>
                 <p class="text-[9px] text-slate-300">Loket: Masjid Jami' (INF-03)</p>
               </div>
             </div>
@@ -239,7 +194,7 @@
             <!-- Submit Button -->
             <button 
               @click="submitTransaction"
-              :disabled="!newTx.name"
+              :disabled="!newTx.name.trim()"
               class="w-full py-3 bg-zakat text-white rounded-xl text-xs font-bold hover:bg-zakat-dark transition-all shadow-md disabled:bg-slate-300 disabled:shadow-none flex items-center justify-center gap-2">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path></svg>
               <span>SIMPAN & KIRIM TRANSAKSI</span>
@@ -250,7 +205,7 @@
           <div class="absolute bottom-1 left-1/2 transform -translate-x-1/2 w-32 h-1 bg-slate-800 rounded-full"></div>
         </div>
 
-        <!-- Simulated Struk Digital Modal (FR-02) -->
+        <!-- Modal Struk Digital (FR-02) -->
         <div v-if="showSuccessModal" class="fixed inset-0 bg-slate-900/80 backdrop-blur-sm flex items-center justify-center p-4 z-50">
           <div class="bg-white rounded-3xl max-w-sm w-full overflow-hidden shadow-2xl border border-slate-100 animate-in fade-in zoom-in duration-200">
             <!-- Header Struk -->
@@ -285,7 +240,7 @@
 
               <div class="flex gap-2">
                 <button @click="showSuccessModal = false" class="flex-1 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-lg transition-all text-center">Tutup</button>
-                <button @click="simulateWhatsAppShare" class="flex-1 py-2 bg-zakat hover:bg-zakat-dark text-white font-bold rounded-lg transition-all text-center flex items-center justify-center gap-1">
+                <button @click="shareWhatsApp" class="flex-1 py-2 bg-zakat hover:bg-zakat-dark text-white font-bold rounded-lg transition-all text-center flex items-center justify-center gap-1">
                   <span>Share WA</span>
                 </button>
               </div>
@@ -396,7 +351,7 @@
           <div class="lg:col-span-2 space-y-4">
             <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm">
               <div class="p-4 border-b border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-3">
-                <span class="text-xs font-bold text-slate-600 uppercase">Daftar Transaksi Konsolidasi (Cloud Database)</span>
+                <span class="text-xs font-bold text-slate-600 uppercase">Daftar Transaksi Konsolidasi (Penyimpanan Lokal)</span>
                 <!-- Search input -->
                 <input 
                   type="text" 
@@ -582,46 +537,19 @@
               </div>
             </div>
 
-            <!-- SVG Line/Area Chart Representation -->
-            <div class="relative h-64 bg-slate-50 rounded-2xl border border-slate-100 p-4 flex items-end">
-              <!-- Grid lines -->
-              <div class="absolute inset-x-4 top-10 border-b border-slate-200/50 text-[8px] text-slate-400 pt-0.5">Rp 12.000k / 750Kg</div>
-              <div class="absolute inset-x-4 top-24 border-b border-slate-200/50 text-[8px] text-slate-400 pt-0.5">Rp 8.000k / 500Kg</div>
-              <div class="absolute inset-x-4 top-38 border-b border-slate-200/50 text-[8px] text-slate-400 pt-0.5">Rp 4.000k / 250Kg</div>
-
-              <!-- Bar Charts simulating relative heights -->
-              <div class="w-full h-full flex items-end justify-around relative pt-8 px-4">
-                <div class="flex flex-col items-center gap-1">
-                  <div class="w-6 bg-zakat/30 rounded-t h-16 relative hover:opacity-80 transition-all">
-                    <div class="absolute inset-x-0 bottom-0 bg-zakat h-10 rounded-t"></div>
+            <!-- Grafik tren: total tervalidasi per hari (5 hari terakhir), dihitung dari data nyata -->
+            <div class="relative h-64 bg-slate-50 rounded-2xl border border-slate-100 p-4 flex flex-col">
+              <p class="text-[9px] text-slate-400 mb-2">Skala: batang tertinggi = Rp {{ formatCurrency(trendMax) }} (setara kas, hanya transaksi tervalidasi)</p>
+              <div v-if="trendMax === 0" class="grow flex items-center justify-center text-[11px] text-slate-400">Belum ada transaksi tervalidasi dalam 5 hari terakhir.</div>
+              <div v-else class="grow flex items-end justify-around px-4 min-h-0">
+                <div v-for="d in dailyTrend" :key="d.key" :data-total="d.total" :title="d.label + ': Rp ' + formatCurrency(d.total)" class="flex flex-col items-center gap-1 h-full justify-end">
+                  <div class="grow w-6 flex items-end min-h-0">
+                    <div class="w-6 rounded-t overflow-hidden flex flex-col justify-end" :style="{ height: d.heightPct + '%' }">
+                      <div class="bg-mate" :style="{ height: d.rupiahPct + '%' }"></div>
+                      <div class="bg-zakat" :style="{ height: d.berasPct + '%' }"></div>
+                    </div>
                   </div>
-                  <span class="text-[9px] text-slate-400">H-5</span>
-                </div>
-                <div class="flex flex-col items-center gap-1">
-                  <div class="w-6 bg-zakat/30 rounded-t h-28 relative hover:opacity-80 transition-all">
-                    <div class="absolute inset-x-0 bottom-0 bg-zakat h-20 rounded-t"></div>
-                  </div>
-                  <span class="text-[9px] text-slate-400">H-4</span>
-                </div>
-                <div class="flex flex-col items-center gap-1">
-                  <div class="w-6 bg-zakat/30 rounded-t h-36 relative hover:opacity-80 transition-all">
-                    <div class="absolute inset-x-0 bottom-0 bg-zakat h-28 rounded-t"></div>
-                  </div>
-                  <span class="text-[9px] text-slate-400">H-3</span>
-                </div>
-                <div class="flex flex-col items-center gap-1">
-                  <div class="w-6 bg-zakat/30 rounded-t h-48 relative hover:opacity-80 transition-all">
-                    <div class="absolute inset-x-0 bottom-0 bg-zakat h-38 rounded-t"></div>
-                  </div>
-                  <span class="text-[9px] text-slate-400">H-2</span>
-                </div>
-                <!-- Dynamic Bar (Controlled by interactive data!) -->
-                <div class="flex flex-col items-center gap-1">
-                  <div class="w-6 bg-mate/30 rounded-t h-56 relative hover:opacity-80 transition-all">
-                    <!-- Reactive height bound to calculations -->
-                    <div class="absolute inset-x-0 bottom-0 bg-mate rounded-t" :style="{ height: Math.min(100, (totalValidatedCash / 3000000) * 100) + '%' }"></div>
-                  </div>
-                  <span class="text-[9px] text-slate-800 font-bold">Hari Ini</span>
+                  <span class="text-[9px]" :class="d.isToday ? 'text-slate-800 font-bold' : 'text-slate-400'">{{ d.label }}</span>
                 </div>
               </div>
             </div>
@@ -637,10 +565,10 @@
               <div>
                 <div class="flex justify-between text-[10px] mb-1">
                   <span class="text-slate-500">🌾 Kuota Beras Terpenuhi:</span>
-                  <span class="font-bold text-slate-800">{{ totalBerasKg }} Kg / 600 Kg</span>
+                  <span class="font-bold text-slate-800">{{ totalBerasKg }} Kg / {{ kuotaBeras }} Kg</span>
                 </div>
                 <div class="h-2 bg-slate-100 rounded-full overflow-hidden">
-                  <div class="bg-amber-500 h-full rounded-full transition-all duration-500" :style="{ width: Math.min(100, (totalBerasKg / 600) * 100) + '%' }"></div>
+                  <div class="bg-amber-500 h-full rounded-full transition-all duration-500" :style="{ width: Math.min(100, (totalBerasKg / (kuotaBeras || 1)) * 100) + '%' }"></div>
                 </div>
               </div>
 
@@ -648,10 +576,10 @@
               <div>
                 <div class="flex justify-between text-[10px] mb-1">
                   <span class="text-slate-500">💵 Dana Tunai Terpenuhi:</span>
-                  <span class="font-bold text-slate-800">Rp {{ formatCurrency(totalRupiahCash) }} / Rp 15 Jt</span>
+                  <span class="font-bold text-slate-800">Rp {{ formatCurrency(totalRupiahCash) }} / Rp {{ formatCurrency(target) }}</span>
                 </div>
                 <div class="h-2 bg-slate-100 rounded-full overflow-hidden">
-                  <div class="bg-blue-500 h-full rounded-full transition-all duration-500" :style="{ width: Math.min(100, (totalRupiahCash / 15000000) * 100) + '%' }"></div>
+                  <div class="bg-blue-500 h-full rounded-full transition-all duration-500" :style="{ width: Math.min(100, (totalRupiahCash / (target || 1)) * 100) + '%' }"></div>
                 </div>
               </div>
             </div>
@@ -663,7 +591,7 @@
           </div>
         </div>
 
-        <!-- Simulated Otorisasi Laporan PDF Modal (FR-07) -->
+        <!-- Modal Otorisasi Laporan (FR-07) -->
         <div v-if="showOtorisasiModal" class="fixed inset-0 bg-slate-900/80 backdrop-blur-sm flex items-center justify-center p-4 z-50">
           <div class="bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl border border-slate-100 animate-in fade-in zoom-in duration-200">
             <!-- Header -->
@@ -677,8 +605,8 @@
             
             <!-- Document Body Preview -->
             <div class="p-6 bg-slate-100 max-h-96 overflow-y-auto">
-              <!-- A4 Simulated Page -->
-              <div class="bg-white border border-slate-300 p-6 shadow-md rounded-lg font-serif space-y-4 text-slate-800 text-xs">
+              <!-- Lembar laporan A4 (yang dicetak) -->
+              <div class="report-sheet bg-white border border-slate-300 p-6 shadow-md rounded-lg font-serif space-y-4 text-slate-800 text-xs">
                 
                 <!-- Kop Surat -->
                 <div class="text-center border-b-2 border-slate-800 pb-3 font-sans">
@@ -739,8 +667,8 @@
             <!-- Footer Action Bar -->
             <div class="p-4 border-t border-slate-100 bg-slate-50 flex justify-between items-center">
               <span class="text-[10px] text-slate-500">Memicu persetujuan distribusi logistik taktis sebelum salat Id.</span>
-              <button @click="executeDistributionPDF" class="bg-zakat hover:bg-zakat-dark text-white font-bold text-xs py-2 px-4 rounded-xl shadow transition-all">
-                Cetak & Distribusikan PDF (FR-07)
+              <button @click="printReport" class="bg-zakat hover:bg-zakat-dark text-white font-bold text-xs py-2 px-4 rounded-xl shadow transition-all">
+                Cetak / Simpan PDF (FR-07)
               </button>
             </div>
           </div>
@@ -748,6 +676,42 @@
       </div>
 
     </main>
+
+    <!-- Pengaturan & Data -->
+    <div v-if="showSettings" class="fixed inset-0 bg-slate-900/80 backdrop-blur-sm flex items-center justify-center p-4 z-50" @click.self="showSettings = false" @keydown.esc="showSettings = false">
+      <div class="bg-white rounded-3xl max-w-md w-full overflow-hidden shadow-2xl border border-slate-100" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+        <div class="custom-gradient text-white p-5 flex items-center justify-between">
+          <h3 id="settings-title" class="font-bold text-sm">Pengaturan &amp; Data</h3>
+          <button @click="showSettings = false" class="text-xs text-slate-300 hover:text-white bg-white/10 px-2 py-1 rounded">Tutup</button>
+        </div>
+        <div class="p-5 space-y-4 text-xs max-h-[75vh] overflow-y-auto">
+          <div class="grid grid-cols-2 gap-3">
+            <label class="block"><span class="text-[10px] font-bold uppercase text-slate-400">Harga beras (Rp/kg)</span>
+              <input type="number" min="0" v-model.number="pBeras" class="field"></label>
+            <label class="block"><span class="text-[10px] font-bold uppercase text-slate-400">Target akumulasi (Rp)</span>
+              <input type="number" min="1" v-model.number="target" class="field"></label>
+            <label class="block col-span-2"><span class="text-[10px] font-bold uppercase text-slate-400">Kuota beras (kg)</span>
+              <input type="number" min="1" v-model.number="kuotaBeras" class="field"></label>
+            <label class="block col-span-2"><span class="text-[10px] font-bold uppercase text-slate-400">Nama amil lapangan</span>
+              <input type="text" maxlength="60" v-model="amilName" class="field"></label>
+          </div>
+          <div class="border-t border-slate-100 pt-3 space-y-2">
+            <p class="text-[10px] font-bold uppercase text-slate-400">Data · {{ transactions.length }} transaksi · tersimpan di browser ini</p>
+            <div class="grid grid-cols-2 gap-2">
+              <button @click="exportCSV" class="btn-soft">⬇️ Ekspor CSV</button>
+              <button @click="exportJSON" class="btn-soft">💾 Backup JSON</button>
+              <button @click="importFile.click()" class="btn-soft">📂 Impor Backup</button>
+              <button @click="loadDemo" class="btn-soft">🧪 Muat Data Demo</button>
+            </div>
+            <button @click="clearAll" class="w-full px-3 py-2 rounded-lg border border-red-200 bg-red-50 hover:bg-red-100 text-red-700 font-semibold transition-all">🗑️ Hapus Semua Data (Mulai dari Nol)</button>
+            <input ref="importFile" type="file" accept="application/json,.json" class="hidden" @change="importJSON">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast -->
+    <div v-if="toast" role="status" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-[60] bg-slate-900 text-white text-xs px-4 py-2 rounded-xl shadow-lg max-w-[90vw] text-center">{{ toast }}</div>
 
     <!-- App Footer / Metodology Badge -->
     <footer class="bg-white border-t border-slate-200 py-4 shrink-0 text-center text-xs text-slate-400 mt-auto">
@@ -764,228 +728,10 @@
   </div>
 
   <!-- Vue 3 Setup Script -->
-  <script>
-    const { createApp, ref, computed, onMounted } = Vue;
 
-    createApp({
-      setup() {
-        // Core Config
-        const pBeras = ref(16000); // Base price per Kg
-        const currentRole = ref('amil');
-        const loadingBarWidth = ref(0);
-        const searchTerm = ref('');
-
-        // Modal triggers
-        const showSuccessModal = ref(false);
-        const showOtorisasiModal = ref(false);
-
-        // Core Shared Transactions State
-        const transactions = ref([
-          { id: 'MMZ-001', name: 'Ahmad Fauzi', type: 'Beras', qty: 2.50, equivCash: 40000, souls: 1, status: 'Tervalidasi', timestamp: '2026-07-05 08:30:00', amil: 'Siti' },
-          { id: 'MMZ-002', name: 'Budi Santoso', type: 'Rupiah', qty: 10.00, equivCash: 160000, souls: 4, status: 'Menunggu Verifikasi', timestamp: '2026-07-05 09:15:00', amil: 'Siti' },
-          { id: 'MMZ-003', name: 'Hani Wijaya', type: 'Beras', qty: 7.50, equivCash: 120000, souls: 3, status: 'Menunggu Verifikasi', timestamp: '2026-07-05 09:40:00', amil: 'Siti' },
-          { id: 'MMZ-004', name: 'Muhammad Rizki (KK Besar)', type: 'Rupiah', qty: 25.00, equivCash: 400000, souls: 10, status: 'Menunggu Verifikasi', timestamp: '2026-07-05 09:42:15', amil: 'Siti' } // This KK Besar is flagged as anomaly (>8 souls)
-        ]);
-
-        // Form Temp Data (Amil)
-        const newTx = ref({
-          name: '',
-          type: 'Beras',
-          souls: 1,
-        });
-
-        const lastCreatedTx = ref({});
-
-        // Calculate dynamic values for form inputs (Equation 1 implementation)
-        const calculatedWeight = computed(() => {
-          return (newTx.value.souls * 2.5).toFixed(2);
-        });
-
-        const calculatedCash = computed(() => {
-          return newTx.value.souls * pBeras.value * 2.5;
-        });
-
-        const calculatedCashFormatted = computed(() => {
-          return formatCurrency(calculatedCash.value);
-        });
-
-        // Computed Stats for entire suite
-        const pendingTransactions = computed(() => {
-          return transactions.value.filter(t => t.status === 'Menunggu Verifikasi');
-        });
-
-        const validatedTransactions = computed(() => {
-          return transactions.value.filter(t => t.status === 'Tervalidasi');
-        });
-
-        const totalValidatedCash = computed(() => {
-          return validatedTransactions.value.reduce((sum, tx) => sum + tx.equivCash, 0);
-        });
-
-        const totalBerasKg = computed(() => {
-          // Total Kg for validated items of type 'Beras'
-          return validatedTransactions.value
-            .filter(t => t.type === 'Beras')
-            .reduce((sum, tx) => sum + tx.qty, 0)
-            .toFixed(2);
-        });
-
-        const totalRupiahCash = computed(() => {
-          // Total Rp for validated items of type 'Rupiah'
-          return validatedTransactions.value
-            .filter(t => t.type === 'Rupiah')
-            .reduce((sum, tx) => sum + tx.equivCash, 0);
-        });
-
-        const percentageOfTarget = computed(() => {
-          const target = 15000000; // Target Rp 15 Juta
-          const current = totalValidatedCash.value;
-          return Math.min(100, Math.round((current / target) * 100));
-        });
-
-        // FR-05 Anomaly Detection Algorithm (KK/Souls > 8)
-        const anomalousTransactions = computed(() => {
-          return transactions.value.filter(t => t.souls > 8);
-        });
-
-        // Filter and Search for Tim Data list View
-        const filteredTransactions = computed(() => {
-          if (!searchTerm.value) return transactions.value;
-          return transactions.value.filter(t => 
-            t.name.toLowerCase().includes(searchTerm.value.toLowerCase())
-          );
-        });
-
-        // Time Helpers
-        const currentDateTime = computed(() => {
-          const now = new Date();
-          return now.toLocaleString('id-ID', { dateStyle: 'long', timeStyle: 'short' });
-        });
-
-        // Methods
-        const incrementSouls = () => {
-          if (newTx.value.souls < 99) newTx.value.souls++;
-        };
-
-        const decrementSouls = () => {
-          if (newTx.value.souls > 1) newTx.value.souls--;
-        };
-
-        const formatCurrency = (val) => {
-          return new Intl.NumberFormat('id-ID').format(val);
-        };
-
-        const switchRole = (role) => {
-          // Simulates Nuxt loading routing transition
-          loadingBarWidth.value = 30;
-          const interval = setInterval(() => {
-            if (loadingBarWidth.value >= 100) {
-              clearInterval(interval);
-              currentRole.value = role;
-              setTimeout(() => {
-                loadingBarWidth.value = 0;
-              }, 300);
-            } else {
-              loadingBarWidth.value += 35;
-            }
-          }, 60);
-        };
-
-        // FR-01 Submit handler
-        const submitTransaction = () => {
-          const txId = `MMZ-${String(transactions.value.length + 1).padStart(3, '0')}`;
-          const now = new Date();
-          const timestampStr = now.toISOString().replace('T', ' ').substring(0, 19);
-
-          const created = {
-            id: txId,
-            name: newTx.value.name,
-            type: newTx.value.type,
-            qty: parseFloat(calculatedWeight.value),
-            equivCash: calculatedCash.value,
-            souls: newTx.value.souls,
-            status: 'Menunggu Verifikasi',
-            timestamp: timestampStr,
-            amil: 'Siti'
-          };
-
-          transactions.value.unshift(created);
-          lastCreatedTx.value = created;
-          showSuccessModal.value = true;
-
-          // Clear inputs
-          newTx.value.name = '';
-          newTx.value.type = 'Beras';
-          newTx.value.souls = 1;
-        };
-
-        // FR-03 One-click validate handler
-        const validateTransaction = (id) => {
-          const tx = transactions.value.find(t => t.id === id);
-          if (tx) {
-            tx.status = 'Tervalidasi';
-          }
-        };
-
-        // FR-05 Dismiss anomaly
-        const dismissAnomaly = (id) => {
-          const tx = transactions.value.find(t => t.id === id);
-          if (tx) {
-            // Lowering soul limit to prove anomaly resolves
-            tx.souls = 5; 
-            tx.qty = 12.5;
-            tx.equivCash = 5 * pBeras.value * 2.5;
-          }
-        };
-
-        const triggerOtorisasiPDF = () => {
-          showOtorisasiModal.value = true;
-        };
-
-        const executeDistributionPDF = () => {
-          showOtorisasiModal.value = false;
-          alert('Logistik PDF Berhasil Dicetak & Dikirim secara digital kepada Tim Distribusi untuk Tindakan Lapangan!');
-        };
-
-        const simulateWhatsAppShare = () => {
-          alert('Simulasi API: Struk digital dikirimkan ke nomor WhatsApp Muzakki via Gateway MoneyMate.');
-        };
-
-        return {
-          pBeras,
-          currentRole,
-          loadingBarWidth,
-          searchTerm,
-          showSuccessModal,
-          showOtorisasiModal,
-          transactions,
-          newTx,
-          lastCreatedTx,
-          calculatedWeight,
-          calculatedCash,
-          calculatedCashFormatted,
-          pendingTransactions,
-          validatedTransactions,
-          totalValidatedCash,
-          totalBerasKg,
-          totalRupiahCash,
-          percentageOfTarget,
-          anomalousTransactions,
-          filteredTransactions,
-          currentDateTime,
-          incrementSouls,
-          decrementSouls,
-          formatCurrency,
-          switchRole,
-          submitTransaction,
-          validateTransaction,
-          dismissAnomaly,
-          triggerOtorisasiPDF,
-          executeDistributionPDF,
-          simulateWhatsAppShare
-        };
-      }
-    }).mount('#app');
-  </script>
+  <noscript><p style="padding:2rem;font-family:sans-serif">Aplikasi ini memerlukan JavaScript.</p></noscript>
+  <script src="js/vendor/vue.global.prod.js"></script>
+  <script src="js/zakat.js"></script>
+  <script src="js/app.js"></script>
 </body>
 </html>

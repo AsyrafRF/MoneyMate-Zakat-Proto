@@ -1,0 +1,20 @@
+{
+  "name": "moneymate-zakat",
+  "version": "1.0.0",
+  "description": "MoneyMate Zakat - aplikasi web manajemen Zakat Fitrah multi-aktor (Amil, Bendahara, Tim Data, Ketua)",
+  "scripts": {
+    "build:css": "tailwindcss -c tailwind.config.js -i src/input.css -o css/tailwind.css --minify",
+    "watch:css": "tailwindcss -c tailwind.config.js -i src/input.css -o css/tailwind.css --watch",
+    "start": "npx --yes serve . -l 8080",
+    "test": "node tests/zakat.test.js",
+    "test:e2e": "python3 tests/e2e/smoke_e2e.py"
+  },
+  "devDependencies": {
+    "tailwindcss": "3.4.17"
+  },
+  "dependencies": {
+    "vue": "3.5.13",
+    "@fontsource/plus-jakarta-sans": "5.1.1"
+  },
+  "private": true
+}
